@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+*.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# AI / ML
+ml_models/
+models/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Vector DB data
+qdrant_storage/
+chroma_data/
+
+# Logs
+*.log
+logs/
+
+# PDFs
+*.pdf
+!test_*.pdf
+uploads/
+temp/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
