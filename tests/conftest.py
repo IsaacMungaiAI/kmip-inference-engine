@@ -5,7 +5,7 @@ import pytest
 
 @pytest.fixture
 def mock_pool():
-    pool = AsyncMock()
+    pool = MagicMock()
     conn = AsyncMock()
     conn.fetch = AsyncMock(return_value=[])
     conn.fetchrow = AsyncMock(return_value=None)
