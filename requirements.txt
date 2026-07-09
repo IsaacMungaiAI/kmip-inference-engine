@@ -10,6 +10,7 @@ psycopg[binary]>=3.2.0
 
 # AI / LLM
 langchain>=0.3.0
+langchain-text-splitters>=1.0.0
 langchain-google-genai>=2.0.0
 sentence-transformers>=3.0.0
 
@@ -20,6 +21,7 @@ qdrant-client>=1.13.0
 pdfplumber>=0.11.0
 
 # Machine Learning
+pandas>=2.0.0
 scikit-learn>=1.6.0,<1.9.0
 xgboost>=2.1.0
 lightgbm>=4.0.0
