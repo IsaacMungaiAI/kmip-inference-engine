@@ -21,13 +21,15 @@ class TestSummarize:
     def test_generate_summary(self, mock_gen, mock_pool):
         mock_conn = AsyncMock()
         mock_conn.fetchval = AsyncMock(return_value="report-123")
+        mock_pool.return_value.acquire = MagicMock()
         mock_pool.return_value.acquire.return_value.__aenter__.return_value = mock_conn
         mock_gen.return_value = {"summary_type": "executive", "content": "Summary."}
 
-        response = client.post("/api/v1/summaries/generate", json={
-            "companyId": "company-456",
-            "summaryType": "executive",
-        })
+        with patch.dict("api.summarize._GENERATORS", {"executive": mock_gen}):
+            response = client.post("/api/v1/summaries/generate", json={
+                "companyId": "company-456",
+                "summaryType": "executive",
+            })
         assert response.status_code == 200
 
     def test_generate_invalid_type(self):
@@ -44,6 +46,7 @@ class TestChat:
     def test_chat(self, mock_answer, mock_pool):
         mock_conn = AsyncMock()
         mock_conn.fetchval = AsyncMock(return_value="report-123")
+        mock_pool.return_value.acquire = MagicMock()
         mock_pool.return_value.acquire.return_value.__aenter__.return_value = mock_conn
         mock_answer.return_value = {"answer": "Test answer."}
 
@@ -67,6 +70,7 @@ class TestCompare:
                 [{"chunk_text": "Company B data."}],
             ]
         )
+        mock_pool.return_value.acquire = MagicMock()
         mock_pool.return_value.acquire.return_value.__aenter__.return_value = mock_conn
 
         mock_llm = AsyncMock()
